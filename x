@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 
 usage() {
-    echo 'usage: ./x [check|build|shell|help]' >&2
+    echo 'usage: ./x [check|build|shell|hooks|help]' >&2
     echo 'check (default): shell syntax and a release build; requires macOS and Xcode tools' >&2
     exit "${1:-2}"
 }
@@ -26,6 +26,7 @@ case "$command" in
         trap 'exit 143' TERM
         swift build --scratch-path "$scratch" -c release
         ;;
+    hooks) npx --yes husky@9.1.7; printf 'Pre-commit hook installed (Husky).\n' ;;
     help|-h|--help) usage 0 ;;
     *) usage ;;
 esac
