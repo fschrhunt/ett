@@ -74,7 +74,8 @@ Run `./x check` before proposing a change (`./x` defaults to it). It checks shel
 syntax and compiles the release package in a temporary directory without launching
 ett, registering hotkeys, or reading personal settings. macOS and Xcode command
 line tools are required; other platforms fail explicitly rather than report a
-partial check as passing. `./x help` lists the individual commands.
+partial check as passing. `./x help` lists the individual commands, and `./x hooks` installs the pre-commit
+hook once per clone.
 CI runs the same check on macOS for pull requests and pushes to main.
 
 There is no automated runtime test suite yet. For hotkey/typing changes, report
